@@ -35,23 +35,6 @@ static constexpr const char* DEVICE_PATH = "\\\\.\\ATHpEx";
 static constexpr DWORD       IOCTL_ARBRW = 0x81000000;
 
 
-LPCVOID GetModuleBaseAddress(DWORD processId) {
-    LPCVOID baseAddress = nullptr;
-    // Take a snapshot of modules inside the target process
-    HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, processId);
-    
-    if (hSnapshot != INVALID_HANDLE_VALUE) {
-        MODULEENTRY32 modEntry;
-        modEntry.dwSize = sizeof(MODULEENTRY32);
-        
-        // The first module in the loop is always the main executable image
-        if (Module32First(hSnapshot, &modEntry)) {
-            baseAddress = reinterpret_cast<LPCVOID>(modEntry.modBaseAddr);
-        }
-        CloseHandle(hSnapshot);
-    }
-    return baseAddress;
-}
 /* IOCTL input structure (METHOD_BUFFERED)
  *   TargetAddress : kernel VA to write to
  *   UserBuffer    : user-mode VA holding the source data
