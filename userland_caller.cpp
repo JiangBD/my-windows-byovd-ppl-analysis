@@ -2,7 +2,7 @@
  * eprocess_clear.cpp — Part 2 of handcrafted_driver.sys term project
  *
  * Goal: use the arbitrary-kernel-write primitive (IOCTL 0x81000000) to
- *       zero the byte at _EPROCESS+0x4e9 for the process whose
+ *       zero the byte at _EPROCESS+0x5fa for the process whose
  *       UniqueProcessId == 25572.
  *
  * Build (inside VM, x64 Developer Command Prompt):
